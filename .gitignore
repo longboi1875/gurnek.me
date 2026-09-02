@@ -3,6 +3,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 .DS_Store
+.shots/
 vite.config.js
 vite.config.d.ts
 /static/

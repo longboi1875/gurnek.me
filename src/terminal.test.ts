@@ -14,13 +14,13 @@ describe("terminal command parser", () => {
   });
 
   it("validates themes without evaluating input", () => {
-    expect(parseCommand("theme amber")).toEqual({ kind: "theme", argument: "amber" });
+    expect(parseCommand("theme carbon")).toEqual({ kind: "theme", argument: "carbon" });
     expect(parseCommand("theme ultraviolet").kind).toBe("error");
     expect(parseCommand("<script>alert(1)</script>").kind).toBe("error");
   });
 
   it("suggests close command matches", () => {
-    expect(parseCommand("projecs").message).toContain("projects");
+    expect(parseCommand("projecs").suggestion).toBe("projects");
   });
 
   it("autocompletes unambiguous commands", () => {

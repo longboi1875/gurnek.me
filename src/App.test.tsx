@@ -9,15 +9,20 @@ describe("terminal portfolio", () => {
   it("offers a clear entry point and opens the terminal", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enter portfolio/i }));
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
     expect(screen.getByRole("log")).toBeInTheDocument();
-    expect(screen.getByText("Gurnek Sandhu", { selector: "h2" })).toBeInTheDocument();
+    expect(screen.queryByText("Product Focus.")).not.toBeInTheDocument();
+    expect(screen.getByText("GS-586 / CMD 001")).toBeInTheDocument();
+    expect(screen.getByLabelText("Terminal command").closest("footer")).toHaveClass("console-foot");
+    expect(screen.getByLabelText("Terminal command").closest("footer")).not.toHaveClass("console-foot--docked");
+    expect(screen.getByLabelText("Terminal command")).toBeInTheDocument();
+    expect(screen.queryByText(/001 \/ PROFILE/)).not.toBeInTheDocument();
   });
 
   it("runs typed commands and opens project details", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enter portfolio/i }));
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
     const input = screen.getByLabelText("Terminal command");
     await user.type(input, "open calgary{Enter}");
     expect(screen.getByRole("heading", { name: "Calgary 3D Dashboard" })).toBeInTheDocument();
@@ -27,23 +32,23 @@ describe("terminal portfolio", () => {
   it("supports Tab completion and Ctrl+L clearing", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enter portfolio/i }));
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
     const input = screen.getByLabelText("Terminal command");
     await user.type(input, "exp");
     fireEvent.keyDown(input, { key: "Tab" });
     expect(input).toHaveValue("experience");
     await user.type(input, "{Enter}");
-    expect(screen.getByText(/WORK HISTORY/)).toBeInTheDocument();
+    expect(screen.getByText(/WORK RECORDS/)).toBeInTheDocument();
     fireEvent.keyDown(input, { key: "l", ctrlKey: true });
-    expect(screen.queryByText(/WORK HISTORY/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/WORK RECORDS/)).not.toBeInTheDocument();
   });
 
   it("renders résumé actions and clickable contact routes", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enter portfolio/i }));
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
     await user.click(screen.getByRole("button", { name: "resume" }));
-    expect(screen.getByRole("link", { name: /open résumé/i })).toHaveAttribute("href", "/gurnek-sandhu-resume.pdf");
+    expect(screen.getByRole("link", { name: /open document/i })).toHaveAttribute("href", "/gurnek-sandhu-resume.pdf");
     await user.click(screen.getByRole("button", { name: "contact" }));
     expect(screen.getByRole("link", { name: /gurneksandhu586@gmail.com/i })).toHaveAttribute("href", "mailto:gurneksandhu586@gmail.com");
   });
@@ -51,10 +56,10 @@ describe("terminal portfolio", () => {
   it("persists theme changes locally", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enter portfolio/i }));
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
     const input = screen.getByLabelText("Terminal command");
-    await user.type(input, "theme amber{Enter}");
-    expect(localStorage.getItem("gurnek-theme")).toBe("amber");
-    expect(document.querySelector(".theme-amber")).toBeInTheDocument();
+    await user.type(input, "theme carbon{Enter}");
+    expect(localStorage.getItem("gurnek-theme")).toBe("carbon");
+    expect(document.querySelector(".theme-carbon")).toBeInTheDocument();
   });
 });

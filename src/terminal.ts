@@ -1,6 +1,6 @@
 import { portfolio } from "./content";
 
-export type ThemeName = "phosphor" | "amber" | "ice";
+export type ThemeName = "ivory" | "carbon" | "blueprint";
 export type CommandKind =
   | "help"
   | "about"
@@ -22,6 +22,7 @@ export type CommandResult = {
   kind: CommandKind;
   argument?: string;
   message?: string;
+  suggestion?: string;
 };
 
 export type CommandDefinition = {
@@ -35,11 +36,11 @@ export const commandDefinitions: CommandDefinition[] = [
   { name: "experience", aliases: ["work"], description: "where I've worked and what shipped" },
   { name: "projects", aliases: ["ls", "portfolio"], description: "list selected projects" },
   { name: "open", aliases: [], description: "open <project> for the full case study" },
-  { name: "skills", aliases: ["stack"], description: "languages, systems, tools, and product skills" },
+  { name: "skills", aliases: ["stack"], description: "languages, systems, and tools" },
   { name: "resume", aliases: ["cv"], description: "open or download my résumé" },
   { name: "contact", aliases: ["email"], description: "ways to reach me" },
   { name: "history", aliases: [], description: "show command history" },
-  { name: "theme", aliases: [], description: "theme <phosphor|amber|ice>" },
+  { name: "theme", aliases: [], description: "theme <ivory|carbon|blueprint>" },
   { name: "clear", aliases: ["cls"], description: "clear the terminal" },
   { name: "exit", aliases: ["logout"], description: "return to the entry screen" },
   { name: "help", aliases: ["?"], description: "show available commands" },
@@ -65,26 +66,26 @@ const projectAliases = new Map<string, string>([
 
 export function parseCommand(rawInput: string): CommandResult {
   const input = rawInput.trim().toLowerCase().replace(/\s+/g, " ");
-  if (!input) return { kind: "error", message: "Enter a command, or type `help`." };
+  if (!input) return { kind: "error", message: "EMPTY COMMAND", suggestion: "help" };
   if (input === "sudo hire gurnek" || input === "hire gurnek") return { kind: "hire" };
   if (input === "coffee" || input === "brew coffee") return { kind: "coffee" };
 
   const [rawCommand, ...rest] = input.split(" ");
   const command = aliases.get(rawCommand);
-  if (!command) return { kind: "error", message: unknownCommandMessage(rawCommand) };
+  if (!command) return unknownCommand(rawCommand);
 
   if (command === "open") {
     const slug = projectAliases.get(rest.join(" "));
     if (!slug) {
-      return { kind: "error", message: "Usage: open <calgary|wildcan|dungeon|wallet>" };
+      return { kind: "error", message: "USAGE: OPEN <CALGARY | WILDCAN | DUNGEON | WALLET>" };
     }
     return { kind: "project", argument: slug };
   }
 
   if (command === "theme") {
     const theme = rest[0] as ThemeName | undefined;
-    if (!theme || !["phosphor", "amber", "ice"].includes(theme)) {
-      return { kind: "error", message: "Usage: theme <phosphor|amber|ice>" };
+    if (!theme || !["ivory", "carbon", "blueprint"].includes(theme)) {
+      return { kind: "error", message: "USAGE: THEME <IVORY | CARBON | BLUEPRINT>" };
     }
     return { kind: "theme", argument: theme };
   }
@@ -92,30 +93,39 @@ export function parseCommand(rawInput: string): CommandResult {
   return { kind: command as CommandKind };
 }
 
+const completionCandidates = () => [
+  ...commandDefinitions.flatMap((command) => [command.name, ...command.aliases]),
+  ...portfolio.projects.map((project) => `open ${project.slug}`),
+  "theme ivory",
+  "theme carbon",
+  "theme blueprint",
+  "sudo hire gurnek",
+  "coffee",
+];
+
 export function autocompleteCommand(value: string): string {
   const normalized = value.trimStart().toLowerCase();
-  const candidates = [
-    ...commandDefinitions.flatMap((command) => [command.name, ...command.aliases]),
-    ...portfolio.projects.map((project) => `open ${project.slug}`),
-    "theme phosphor",
-    "theme amber",
-    "theme ice",
-    "sudo hire gurnek",
-    "coffee",
-  ];
-  const matches = candidates.filter((candidate) => candidate.startsWith(normalized));
+  const matches = completionCandidates().filter((candidate) => candidate.startsWith(normalized));
   return matches.length === 1 ? matches[0] : value;
 }
 
-function unknownCommandMessage(input: string): string {
+/* Best inline (ghost) completion for the current input, Cursor-style. */
+export function suggestCommand(value: string): string | null {
+  const normalized = value.trimStart().toLowerCase();
+  if (!normalized) return null;
+  const match = completionCandidates().find((candidate) => candidate.startsWith(normalized) && candidate !== normalized);
+  return match ?? null;
+}
+
+function unknownCommand(input: string): CommandResult {
   const commands = commandDefinitions.flatMap((command) => [command.name, ...command.aliases]);
   const scored = commands
     .map((command) => ({ command, distance: levenshtein(input, command) }))
     .sort((a, b) => a.distance - b.distance);
-  const suggestion = scored[0];
-  return suggestion && suggestion.distance <= 3
-    ? `Command not found: ${input}. Did you mean \`${suggestion.command}\`?`
-    : `Command not found: ${input}. Type \`help\` for the command list.`;
+  const closest = scored[0];
+  return closest && closest.distance <= 3
+    ? { kind: "error", message: `UNKNOWN COMMAND "${input.toUpperCase()}"`, suggestion: closest.command }
+    : { kind: "error", message: `UNKNOWN COMMAND "${input.toUpperCase()}". TYPE \`HELP\` FOR THE COMMAND INDEX.` };
 }
 
 function levenshtein(a: string, b: string): number {

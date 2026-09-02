@@ -16,6 +16,8 @@ export type ExperienceRole = {
   title: string;
   location: string;
   period: string;
+  stack: string[];
+  metrics: { value: string; label: string }[];
   highlights: string[];
 };
 
@@ -43,10 +45,10 @@ export type PortfolioData = {
 export const portfolio: PortfolioData = {
   name: "Gurnek Sandhu",
   handle: "gurnek",
-  role: "Software Engineer + Technical Product Builder",
+  role: "Software Engineer",
   location: "Vancouver, BC",
   intro:
-    "I build reliable backend systems, data-rich products, and interfaces that make complex technology feel useful. I study Computer Science and Statistics at UBC and work across engineering, cloud, AI, and product.",
+    "I study Computer Science and Statistics at UBC and build software across backend systems, data-heavy applications, and interactive web products. I'm currently a SWE at MASIV and previously worked on payments infrastructure at Interac.",
   email: "gurneksandhu586@gmail.com",
   github: "https://github.com/longboi1875",
   linkedin: "https://www.linkedin.com/in/gurnek-sandhu/",
@@ -56,34 +58,54 @@ export const portfolio: PortfolioData = {
       company: "Interac",
       title: "Software Developer Intern",
       location: "Toronto, ON",
-      period: "May 2026 — Aug 2026",
+      period: "May 2026 - Aug 2026",
+      stack: ["Java", "Spring Boot", "AWS", "OpenAPI", "Payments"],
+      metrics: [
+        { value: "12", label: "production hotfixes" },
+        { value: "3", label: "services migrated to AWS" },
+        { value: "24", label: "endpoints refactored" },
+        { value: "−32%", label: "contract code" },
+      ],
       highlights: [
-        "Shipped 12 Java/Spring Boot hotfixes supporting Chase Bank's production onboarding to Interac Direct.",
+        "Shipped Java/Spring Boot hotfixes supporting Chase Bank's production onboarding to Interac Direct.",
         "Built a shared idempotency model across payments, reversals, disputes, and chargebacks.",
-        "Migrated 3 payment microservices to AWS while preserving existing integrations.",
-        "Refactored 6 OpenAPI specifications across 24 endpoints, reducing contract code by 32%.",
+        "Migrated payment microservices to AWS while preserving existing integrations.",
+        "Refactored 6 OpenAPI specifications across the payments contract surface.",
       ],
     },
     {
       company: "Interac",
       title: "Technical Product Manager Intern",
       location: "Toronto, ON",
-      period: "Jan 2026 — Apr 2026",
+      period: "Jan 2026 - Apr 2026",
+      stack: ["Digital Credentials", "Jira", "Market Research"],
+      metrics: [
+        { value: "50+", label: "partner stories delivered" },
+        { value: "47", label: "funnel stages mapped" },
+        { value: "2×", label: "enrollment after redesign" },
+      ],
       highlights: [
-        "Translated partner requirements into 50+ Jira stories for digital credential products serving TD Bank and the Government of Alberta.",
+        "Translated partner requirements into Jira stories for digital credential products serving TD Bank and the Government of Alberta.",
         "Mapped the digital credential market across Canada and international jurisdictions.",
-        "Found a cross-platform signup bottleneck in a 47-stage funnel and drove a redesign that doubled enrollment.",
+        "Found a cross-platform signup bottleneck and drove the redesign that doubled enrollment.",
       ],
     },
     {
       company: "MASIV",
       title: "Software Engineer",
       location: "Calgary, AB",
-      period: "May 2025 — Present",
+      period: "May 2025 - Present",
+      stack: ["React", "React Native", "Node.js", "OpenAI", "Pinecone", "ArcGIS"],
+      metrics: [
+        { value: "8 wk", label: "Blitz built + launched" },
+        { value: "−50%", label: "developer onboarding time" },
+        { value: "30→6 s", label: "dataset load time" },
+        { value: "−67%", label: "memory use" },
+      ],
       highlights: [
-        "Built and launched Blitz, an industrial supply delivery platform, in 8 weeks using React, React Native, and Node.js.",
-        "Built a RAG pipeline with OpenAI embeddings, Pinecone, and GPT that cut developer onboarding time by 50%.",
-        "Rebuilt an ArcGIS pipeline across 50+ datasets, reducing load time from 30 to 6 seconds and memory use by 67%.",
+        "Built and launched Blitz, an industrial supply delivery platform, with React, React Native, and Node.js.",
+        "Built a RAG pipeline with OpenAI embeddings, Pinecone, and GPT for developer onboarding.",
+        "Rebuilt an ArcGIS ingestion pipeline spanning 50+ municipal datasets.",
       ],
     },
   ],
@@ -141,13 +163,14 @@ export const portfolio: PortfolioData = {
   skills: [
     { label: "languages", items: ["Java", "Python", "TypeScript", "JavaScript", "C/C++", "SQL", "R", "Bash"] },
     { label: "backend", items: ["Spring Boot", "Spring Batch", "JPA/Hibernate", "Node.js", "Express", "Flask", "FastAPI"] },
-    { label: "cloud_data", items: ["AWS", "Docker", "GitHub Actions", "PostgreSQL", "MongoDB", "Redis", "Oracle"] },
-    { label: "systems", items: ["Distributed systems", "Microservices", "REST", "OpenAPI", "OAuth/OIDC", "RAG", "Pinecone"] },
-    { label: "testing", items: ["JUnit", "Mockito", "Jest", "CI/CD", "Design review", "Technical documentation"] },
-    { label: "product", items: ["Roadmaps", "PRDs", "User research", "Funnel analysis", "Prioritization", "Agile/Scrum"] },
+    { label: "frontend", items: ["React", "React Native", "Three.js", "Deck.gl", "Mapbox GL"] },
+    { label: "data", items: ["PostgreSQL", "Oracle", "MongoDB", "Redis", "Pinecone"] },
+    { label: "infra", items: ["AWS", "Docker", "GitHub Actions", "CI/CD"] },
+    { label: "systems", items: ["Distributed systems", "Microservices", "REST", "OpenAPI", "OAuth/OIDC", "RAG"] },
+    { label: "testing", items: ["JUnit", "Mockito", "Jest"] },
   ],
   education: [
-    { school: "University of British Columbia", program: "BSc, Computer Science + Statistics — Dean's List", period: "Expected May 2029" },
+    { school: "University of British Columbia", program: "BSc, Computer Science + Statistics · Dean's List", period: "Expected May 2029" },
     { school: "Udacity", program: "Machine Learning Engineer Nanodegree", period: "Aug 2021" },
   ],
 };

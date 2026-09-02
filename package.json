@@ -1,37 +1,32 @@
 {
-  "repository": "#",
-  "license": "UNLICENSED",
+  "name": "gurnek-terminal-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "build": "webpack --config ./bundler/webpack.prod.js",
-    "dev": "webpack serve --config ./bundler/webpack.dev.js",
-    "prod": "git switch prod; git merge main; git push; git switch main",
-    "deploy": "vercel --prod"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --config vite.worker.config.ts",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@babel/core": "^7.14.6",
-    "@babel/preset-env": "^7.14.7",
-    "babel-loader": "^8.2.2",
-    "clean-webpack-plugin": "^3.0.0",
-    "copy-webpack-plugin": "^9.0.1",
-    "css-loader": "^5.2.6",
-    "file-loader": "^6.2.0",
-    "glsl-blend": "^1.0.3",
-    "glslify-loader": "^2.0.0",
-    "gsap": "^3.12.5",
-    "html-loader": "^2.1.2",
-    "html-webpack-plugin": "^5.3.2",
-    "mini-css-extract-plugin": "^2.1.0",
-    "normalize-wheel": "^1.0.1",
-    "portfinder-sync": "0.0.2",
-    "raw-loader": "^4.0.2",
-    "stats.js": "^0.17.0",
-    "style-loader": "^3.0.0",
-    "three": "^0.161.0",
-    "tweakpane": "^3.0.5",
-    "vercel": "^33.6.2",
-    "webpack": "^5.42.1",
-    "webpack-cli": "^4.7.2",
-    "webpack-dev-server": "^3.11.2",
-    "webpack-merge": "^5.8.0"
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@openai/sites-vite-plugin": "^0.2.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.11"
   }
 }

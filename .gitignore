@@ -1,2 +1,8 @@
-node_modules
-.vercel
+node_modules/
+.vercel/
+dist/
+*.tsbuildinfo
+.DS_Store
+vite.config.js
+vite.config.d.ts
+/static/

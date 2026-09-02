@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { autocompleteCommand, parseCommand } from "./terminal";
+
+describe("terminal command parser", () => {
+  it("resolves commands and aliases", () => {
+    expect(parseCommand("whoami")).toEqual({ kind: "about" });
+    expect(parseCommand("ls")).toEqual({ kind: "projects" });
+    expect(parseCommand("cv")).toEqual({ kind: "resume" });
+  });
+
+  it("opens projects through stable aliases", () => {
+    expect(parseCommand("open dashboard")).toEqual({ kind: "project", argument: "calgary" });
+    expect(parseCommand("open wallet")).toEqual({ kind: "project", argument: "wallet" });
+  });
+
+  it("validates themes without evaluating input", () => {
+    expect(parseCommand("theme amber")).toEqual({ kind: "theme", argument: "amber" });
+    expect(parseCommand("theme ultraviolet").kind).toBe("error");
+    expect(parseCommand("<script>alert(1)</script>").kind).toBe("error");
+  });
+
+  it("suggests close command matches", () => {
+    expect(parseCommand("projecs").message).toContain("projects");
+  });
+
+  it("autocompletes unambiguous commands", () => {
+    expect(autocompleteCommand("exp")).toBe("experience");
+    expect(autocompleteCommand("open wildc")).toBe("open wildcan");
+  });
+});

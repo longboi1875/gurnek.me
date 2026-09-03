@@ -9,6 +9,7 @@ describe("terminal portfolio", () => {
   it("offers a clear entry point and opens the terminal", async () => {
     const user = userEvent.setup();
     render(<App />);
+    expect(screen.getByRole("link", { name: /résumé pdf/i })).toHaveAttribute("href", "/gurnek-sandhu-resume.pdf");
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     expect(screen.getByRole("log")).toBeInTheDocument();
     expect(screen.getByText("Product focus.")).toBeInTheDocument();

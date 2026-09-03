@@ -366,7 +366,10 @@ export default function App() {
         <RegistrationName />
         <div className="name-plate" aria-hidden="true"><span className="rule-ticks" /><span className="plate-code">GS · 586</span><span className="rule-ticks" /></div>
         <button className="cover-enter" type="button" onClick={enterTerminal}>enter console</button>
-        <p className="enter-hint">or press <kbd>Enter ↵</kbd></p>
+        <div className="enter-hint">
+          <span>or press <kbd>Enter ↵</kbd></span>
+          <a href={portfolio.resume} target="_blank" rel="noreferrer">résumé PDF <ArrowUpRight size={11} aria-hidden="true" /></a>
+        </div>
       </div>
       <footer className="cover-meta"><span>49.2827° N / 123.1207° W</span><span>REV. 2026.09</span></footer>
     </section> : <section className="console" onClick={() => inputRef.current?.focus()}>

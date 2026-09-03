@@ -1,5 +1,6 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/tektur";
 
 /* ============================================================
    GS-586 — engineering dossier design system
@@ -12,6 +13,7 @@
   --mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
   --sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
   --display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --logo: "Tektur Variable", "Archivo Variable", system-ui, sans-serif;
   --ease-precise: cubic-bezier(0.3, 0, 0.12, 1);
   --ease-draw: cubic-bezier(0.55, 0, 0.25, 1);
   --radius: 2px;
@@ -95,7 +97,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .secret-mode { --accent: #8b3df1; --mark: #8b3df1; --accent-soft: rgba(139, 61, 241, 0.1); }
 
 /* display type: wide industrial grotesk */
-.cover-name, .record h2, .work-company, .work-metrics dt, .register-main b {
+.record h2, .work-company, .work-metrics dt, .register-main b {
   font-family: var(--display);
   font-variation-settings: "wdth" 122;
   font-weight: 740;
@@ -159,8 +161,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
    3. misregistered plate layers converge and lock
    4. solid fill resolves, outline retires, guides fade
    5. one ink sheen passes; then fully static */
-.cover-name { display: grid; justify-items: center; row-gap: 0.09em; margin: 30px 0 0; font-size: clamp(56px, 10.5vw, 170px); line-height: 0.85; letter-spacing: -0.025em; text-transform: uppercase; color: var(--ink); font-variation-settings: "wdth" 125; font-weight: 900; }
-.reg-word { --d: 0s; position: relative; display: block; }
+.cover-name { display: grid; justify-items: center; row-gap: 0.04em; margin: 30px 0 0; font-family: var(--logo); font-size: clamp(64px, 15.5vw, 260px); line-height: 0.82; letter-spacing: -0.055em; text-transform: uppercase; color: var(--ink); font-variation-settings: "wdth" 100, "wght" 860; font-weight: 860; }
+.reg-word { --d: 0s; position: relative; isolation: isolate; display: block; }
 .reg-word-2 { --d: 0.12s; color: var(--accent); }
 
 .reg-guide { position: absolute; left: -5%; right: -5%; height: 1px; background: var(--line-strong); transform: scaleX(0); pointer-events: none; }
@@ -173,6 +175,26 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .reg-ghost-a { color: var(--accent); animation: reg-converge-a 0.45s var(--ease-precise) both; animation-delay: calc(var(--d) + 0.3s); }
 .theme-blueprint .reg-ghost-a { color: var(--mark); }
 .reg-ghost-b { animation: reg-converge-b 0.45s var(--ease-precise) both; animation-delay: calc(var(--d) + 0.3s); }
+
+.reg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.009em) var(--line-strong);
+  background-image: radial-gradient(circle, var(--accent) 0 0.8px, transparent 0.95px);
+  background-position: 1px 1px;
+  background-size: 5px 5px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translate(0.055em, 0.06em);
+  opacity: 0;
+  animation: reg-grid-in 0.42s var(--ease-precise) both;
+  animation-delay: calc(var(--d) + 0.7s);
+}
+.theme-blueprint .reg-grid { background-image: radial-gradient(circle, var(--mark) 0 0.8px, transparent 0.95px); }
 
 .reg-base { position: relative; display: block; animation: reg-settle 0.45s var(--ease-precise) both; animation-delay: calc(var(--d) + 0.32s); }
 
@@ -194,6 +216,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @keyframes reg-converge-a { from { transform: translate(6px, 4px); opacity: 0.5; } 65% { opacity: 0.35; } to { transform: none; opacity: 0; } }
 @keyframes reg-converge-b { from { transform: translate(-5px, -3px); opacity: 0.38; } to { transform: none; opacity: 0; } }
 @keyframes reg-settle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reg-grid-in { from { opacity: 0; transform: translate(0.02em, 0.02em); } to { opacity: 0.62; transform: translate(0.055em, 0.06em); } }
 @keyframes reg-sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @keyframes outline-in { from { opacity: 0; } to { opacity: 0.55; } }
 @keyframes outline-out { from { opacity: 0.55; } to { opacity: 0; } }
@@ -467,7 +490,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .cover-meta .cover-doc { display: none; }
   .cover-actions > span { display: none; }
   .cover-actions button { padding: 16px 4px; margin: -16px -4px; }
-  .cover-name { font-size: clamp(48px, 15vw, 104px); line-height: 0.96; }
+  .cover-name { font-size: clamp(56px, 17vw, 112px); line-height: 0.9; }
   .cover-enter { margin-top: 40px; padding: 14px 34px; }
   .console-head { gap: 12px; padding: 9px 16px; }
   .head-id, .console-controls button { min-height: 44px; display: inline-flex; align-items: center; margin-block: -16px; }
@@ -507,7 +530,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 
 @media (max-width: 430px) {
-  .cover-name { font-size: 15vw; }
+  .cover-name { font-size: 19.5vw; }
   .cover-kicker { letter-spacing: 0.26em; }
   .prompt-line, .console-form { font-size: 12px; }
   .console-form input, .rail-ghost { font-size: 16px; }

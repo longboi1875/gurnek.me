@@ -392,7 +392,7 @@ export default function App() {
             <p className="intro-id">{portfolio.role} · {portfolio.location}</p>
             <p className="intro-tag">Product focus.</p>
             <p className="intro-hint">Type a command, or press Tab to autocomplete.</p>
-            <p className="intro-hint intro-hint--dim">New here? Start with <button type="button" onClick={() => execute("about")}>`about`</button>, then <button type="button" onClick={() => execute("experience")}>`experience`</button> or <button type="button" onClick={() => execute("projects")}>`projects`</button>.</p>
+            <p className="intro-hint intro-hint--dim">New here? Start with <button type="button" onClick={() => execute("about")}>`about`</button>, then <button type="button" onClick={() => execute("experience")}>`experience`</button>, <button type="button" onClick={() => execute("projects")}>`projects`</button>, or <button type="button" onClick={() => execute("resume")}>`resume`</button>.</p>
           </div>
           {entries.map((entry) => <div className="terminal-entry" key={entry.id}>
             {entry.command && <Prompt

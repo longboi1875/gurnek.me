@@ -13,6 +13,7 @@ describe("terminal portfolio", () => {
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     expect(screen.getByRole("log")).toBeInTheDocument();
     expect(screen.getByText("Product focus.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "`resume`" })).toBeInTheDocument();
     expect(screen.getByText("SYSTEM READY")).toBeInTheDocument();
     expect(screen.getByText("GS-586 / CMD 001")).toBeInTheDocument();
     expect(screen.getByLabelText("Terminal command").closest("footer")).toHaveClass("console-foot");

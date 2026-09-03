@@ -160,10 +160,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
    2. construction outline appears
    3. misregistered plate layers converge and lock
    4. solid fill resolves, outline retires, guides fade
-   5. one ink sheen passes; then fully static */
+   5. one ink sheen passes
+   6. the press goes live: see REGISTRATION DRIFT below */
 .cover-name { display: grid; justify-items: center; row-gap: 0.04em; margin: 30px 0 0; font-family: var(--logo); font-size: clamp(64px, 15.5vw, 260px); line-height: 0.82; letter-spacing: -0.055em; text-transform: uppercase; color: var(--ink); font-variation-settings: "wdth" 100, "wght" 860; font-weight: 860; }
-.reg-word { --d: 0s; position: relative; isolation: isolate; display: block; }
-.reg-word-2 { --d: 0.12s; color: var(--accent); }
+.reg-word { --d: 0s; --press-cycle: 14s; --press-start: 1.75s; --press-phase: 0s; --plate: color-mix(in srgb, var(--accent) 52%, transparent); --plate-line: color-mix(in srgb, var(--accent) 70%, transparent); position: relative; isolation: isolate; display: block; }
+/* Word 2 runs the same press clock a nine-second walk around the dial, so the
+   two words never slip together and the composite rhythm never lands on a beat. */
+.reg-word-2 { --d: 0.12s; --press-phase: 9.436s; --plate: color-mix(in srgb, var(--ink) 42%, transparent); --plate-line: color-mix(in srgb, var(--ink) 58%, transparent); color: var(--accent); }
+/* Blueprint reserves yellow for identity, exactly as the assembly ghost does. */
+.theme-blueprint .reg-word-1 { --plate: color-mix(in srgb, var(--mark) 48%, transparent); --plate-line: color-mix(in srgb, var(--mark) 66%, transparent); }
 
 .reg-guide { position: absolute; left: -5%; right: -5%; height: 1px; background: var(--line-strong); transform: scaleX(0); pointer-events: none; }
 .reg-guide-top { top: -0.06em; transform-origin: left; animation: rule-draw 0.32s var(--ease-draw) both, guide-out 0.3s ease forwards; animation-delay: var(--d), calc(var(--d) + 0.95s); }
@@ -196,6 +201,88 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 .theme-blueprint .reg-grid { background-image: radial-gradient(circle, var(--mark) 0 0.8px, transparent 0.95px); }
 
+/* REGISTRATION DRIFT — the idle state
+   The solid letterform is the document and never moves; all motion belongs to
+   the plates behind it, so the wordmark stays legible while the press stays
+   alive. Three time scales run at once:
+     · always — the halftone screen rolls inside the offset shadow
+     · slow   — the screen breathes around its registered offset
+     · event  — twice a cycle the plates break register, hold, and lock back
+   The colour plates sit perfectly in register and fully transparent until a
+   slip throws them out, so at rest the cover is ink and halftone and nothing
+   else. Each plate declares where it sits (--bx/--by), how far it breathes
+   (--drift) and how far it throws on each slip (--ax/--ay, --b2x/--b2y);
+   one keyframe set drives all three. */
+.reg-grid {
+  --bx: 0.055em; --by: 0.06em;
+  --drift: 0.008em;
+  --ax: 0.036em; --ay: 0.008em;
+  --b2x: 0.014em; --b2y: 0.042em;
+  animation: reg-grid-in 0.42s var(--ease-precise) both, halftone-roll 6.5s linear infinite, plate-live var(--press-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--d) + 0.7s), calc(var(--d) + 0.7s), calc(var(--press-start) + var(--press-phase));
+}
+
+.reg-plate {
+  --bx: 0em; --by: 0em;
+  --drift: 0em;
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  animation: plate-live var(--press-cycle) ease-in-out infinite, plate-flash var(--press-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--press-start) + var(--press-phase));
+}
+.reg-plate-fill {
+  --ax: -0.042em; --ay: 0.002em;
+  --b2x: -0.020em; --b2y: -0.053em;
+  color: var(--plate);
+}
+.reg-plate-line {
+  --ax: -0.066em; --ay: -0.004em;
+  --b2x: -0.034em; --b2y: -0.078em;
+  color: transparent;
+  -webkit-text-stroke: max(1.25px, 0.01em) var(--plate-line);
+}
+
+/* Registration ticks stay dark until the plates are off their mark, then
+   square up hard alongside them. */
+.reg-word::before,
+.reg-word::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 0.055em;
+  height: max(1px, 0.008em);
+  background: var(--plate-line);
+  pointer-events: none;
+  opacity: 0;
+  animation: tick-live var(--press-cycle) var(--ease-precise) infinite;
+  animation-delay: calc(var(--press-start) + var(--press-phase));
+}
+.reg-word::before { left: -0.085em; top: 30%; transform-origin: right; }
+.reg-word::after { right: -0.085em; top: 72%; transform-origin: left; }
+
+/* ASSEMBLY SLIP
+   The lower word breaks register once as the assembly gleam crosses it — same
+   0.6s window, same throw the press repeats later. The upper word only gleams,
+   so the cover opens on one move rather than two. These run before the press
+   clock starts and hold the registered state until it takes over. */
+.reg-word-2 .reg-grid {
+  animation: reg-grid-in 0.42s var(--ease-precise) both, halftone-roll 6.5s linear infinite, slip-once 0.62s both, plate-live var(--press-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--d) + 0.7s), calc(var(--d) + 0.7s), calc(var(--d) + 1.02s), calc(var(--press-start) + var(--press-phase));
+}
+.reg-word-2 .reg-plate {
+  animation: slip-once 0.62s both, flash-once 0.62s both, plate-live var(--press-cycle) ease-in-out infinite, plate-flash var(--press-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--d) + 1.02s), calc(var(--d) + 1.02s), calc(var(--press-start) + var(--press-phase)), calc(var(--press-start) + var(--press-phase));
+}
+.reg-word-2::before,
+.reg-word-2::after {
+  animation: tick-once 0.62s var(--ease-precise) both, tick-live var(--press-cycle) var(--ease-precise) infinite;
+  animation-delay: calc(var(--d) + 1.02s), calc(var(--press-start) + var(--press-phase));
+}
+
 .reg-base { position: relative; display: block; animation: reg-settle 0.45s var(--ease-precise) both; animation-delay: calc(var(--d) + 0.32s); }
 
 .reg-sheen {
@@ -206,8 +293,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: reg-sheen 0.6s var(--ease-draw) both;
-  animation-delay: calc(var(--d) + 1.02s);
+  animation: reg-sheen 0.6s var(--ease-draw) both, sheen-pass var(--press-cycle) linear infinite;
+  animation-delay: calc(var(--d) + 1.02s), calc(var(--press-start) + var(--press-phase));
 }
 
 /* mechanical parting line: the signature cut through each word */
@@ -221,6 +308,73 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @keyframes outline-in { from { opacity: 0; } to { opacity: 0.55; } }
 @keyframes outline-out { from { opacity: 0.55; } to { opacity: 0; } }
 @keyframes guide-out { to { opacity: 0; } }
+
+/* The press clock. Long eased breathing between two hard slips: a 126ms throw
+   out of register, a held misregistration you can actually read, then a 250ms
+   decelerated lock back onto the mark. Slip B is the heavier one. */
+@keyframes plate-live {
+  0%     { transform: translate(var(--bx), var(--by)); }
+  14%    { transform: translate(calc(var(--bx) + var(--drift)), calc(var(--by) - var(--drift))); }
+  29%    { transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.3, 0, 0, 1); }
+  29.9%  { transform: translate(calc(var(--bx) + var(--ax)), calc(var(--by) + var(--ay))); }
+  30.8%  { transform: translate(calc(var(--bx) + var(--ax)), calc(var(--by) + var(--ay))); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  32.6%  { transform: translate(var(--bx), var(--by)); }
+  46%    { transform: translate(calc(var(--bx) - var(--drift)), calc(var(--by) + var(--drift))); }
+  62%    { transform: translate(calc(var(--bx) + var(--drift)), calc(var(--by) + var(--drift))); }
+  76%    { transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.3, 0, 0, 1); }
+  76.8%  { transform: translate(calc(var(--bx) + var(--b2x)), calc(var(--by) + var(--b2y))); }
+  78%    { transform: translate(calc(var(--bx) + var(--b2x)), calc(var(--by) + var(--b2y))); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  80.1%  { transform: translate(var(--bx), var(--by)); }
+  92%    { transform: translate(calc(var(--bx) - var(--drift)), calc(var(--by) - var(--drift))); }
+  100%   { transform: translate(var(--bx), var(--by)); }
+}
+
+/* Colour only exists while a plate is off its mark: it comes up with the throw
+   and is gone by the lock, where being back in register hides it anyway. */
+@keyframes plate-flash {
+  0%, 28.4%    { opacity: 0; }
+  29.9%, 32.6% { opacity: 1; }
+  34.2%, 75.4% { opacity: 0; }
+  76.8%, 80.1% { opacity: 1; }
+  81.8%, 100%  { opacity: 0; }
+}
+
+@keyframes tick-live {
+  0%, 28.4%    { opacity: 0; transform: scaleX(1); }
+  29.9%, 32.6% { opacity: 0.9; transform: scaleX(2.2); }
+  34.2%, 75.4% { opacity: 0; transform: scaleX(1); }
+  76.8%, 80.1% { opacity: 0.9; transform: scaleX(3); }
+  81.8%, 100%  { opacity: 0; transform: scaleX(1); }
+}
+
+/* One heavy slip on load, shaped like the recurring one but authored against
+   its own 620ms so it lands with the gleam instead of the press cycle. */
+@keyframes slip-once {
+  0%        { transform: translate(var(--bx), var(--by)); animation-timing-function: cubic-bezier(0.3, 0, 0, 1); }
+  20%       { transform: translate(calc(var(--bx) + var(--b2x)), calc(var(--by) + var(--b2y))); }
+  43%       { transform: translate(calc(var(--bx) + var(--b2x)), calc(var(--by) + var(--b2y))); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  83%, 100% { transform: translate(var(--bx), var(--by)); }
+}
+@keyframes flash-once {
+  0%        { opacity: 0; }
+  20%, 83%  { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+@keyframes tick-once {
+  0%        { opacity: 0; transform: scaleX(1); }
+  20%, 83%  { opacity: 0.9; transform: scaleX(3); }
+  92%, 100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* The halftone screen never stops rolling: one full 5px cell per loop. */
+@keyframes halftone-roll { from { background-position: 1px 1px; } to { background-position: 6px 6px; } }
+
+/* A second gleam rides out of the heavy slip, confirming the plate is seated.
+   The one-shot assembly sheen still runs on load; this is the recurring one. */
+@keyframes sheen-pass {
+  0%, 79.5% { background-position: 100% 0; animation-timing-function: var(--ease-draw); }
+  84%, 100% { background-position: 0% 0; }
+}
 
 .name-plate { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 30px; color: var(--dim); animation: fade-in 0.5s ease 0.6s both; }
 .rule-ticks { width: 90px; height: 7px; border-bottom: 1px solid var(--line-strong); background-image: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10px); }
@@ -566,5 +720,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reg-ghost, .reg-sheen, .reg-outline, .reg-guide { display: none; }
+  .reg-ghost, .reg-sheen, .reg-outline, .reg-guide, .reg-plate { display: none; }
+  .reg-word::before, .reg-word::after { display: none; }
 }

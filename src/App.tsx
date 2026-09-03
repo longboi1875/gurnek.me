@@ -23,9 +23,10 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/* One-shot engineering assembly: drafting guides draw, a construction
-   outline appears, misregistered plate layers converge and lock, the solid
-   fill resolves, one ink sheen passes. Then fully static. */
+/* Engineering assembly: drafting guides draw, a construction outline appears,
+   misregistered plate layers converge and lock, the solid fill resolves, one
+   ink sheen passes. The press then stays live — see REGISTRATION DRIFT in
+   globals.css — on plates that hide behind the finished letterforms. */
 function RegistrationName() {
   return <h1 className="cover-name" id="cover-title" aria-label="Gurnek Sandhu">
     {["GURNEK", "SANDHU"].map((word, wordIndex) => <span className={`reg-word reg-word-${wordIndex + 1}`} key={word}>
@@ -35,6 +36,8 @@ function RegistrationName() {
       <span className="reg-ghost reg-ghost-a" aria-hidden="true">{word}</span>
       <span className="reg-ghost reg-ghost-b" aria-hidden="true">{word}</span>
       <span className="reg-grid" aria-hidden="true">{word}</span>
+      <span className="reg-plate reg-plate-fill" aria-hidden="true">{word}</span>
+      <span className="reg-plate reg-plate-line" aria-hidden="true">{word}</span>
       <span className="reg-base">{word}</span>
       <span className="reg-sheen" aria-hidden="true">{word}</span>
       <span className="reg-cut" aria-hidden="true" />

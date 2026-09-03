@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#f4f4f0"/>
-  <rect x="6.5" y="6.5" width="51" height="51" fill="none" stroke="#14161a" stroke-width="2"/>
-  <path d="m18 24 9 8-9 8M31 42h15" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <title>Gurnek — GS-586 mark</title>
+  <rect width="64" height="64" fill="#0f2d5f"/>
+  <path d="M53 9H9v46h46V28" fill="none" stroke="#91afd8" stroke-width="2"/>
+  <path d="M45 20H29c-8 0-13 5-13 12s5 12 13 12h16V33H32" fill="none" stroke="#f0f6ff" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M11 50h17" stroke="#eec545" stroke-width="3"/>
+  <rect x="49" y="8" width="7" height="7" fill="#eec545"/>
 </svg>

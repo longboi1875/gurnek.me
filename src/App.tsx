@@ -34,6 +34,7 @@ function RegistrationName() {
       <span className="reg-outline" aria-hidden="true">{word}</span>
       <span className="reg-ghost reg-ghost-a" aria-hidden="true">{word}</span>
       <span className="reg-ghost reg-ghost-b" aria-hidden="true">{word}</span>
+      <span className="reg-grid" aria-hidden="true">{word}</span>
       <span className="reg-base">{word}</span>
       <span className="reg-sheen" aria-hidden="true">{word}</span>
       <span className="reg-cut" aria-hidden="true" />

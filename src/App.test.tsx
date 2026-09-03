@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
@@ -11,7 +11,8 @@ describe("terminal portfolio", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     expect(screen.getByRole("log")).toBeInTheDocument();
-    expect(screen.queryByText("Product Focus.")).not.toBeInTheDocument();
+    expect(screen.getByText("Product focus.")).toBeInTheDocument();
+    expect(screen.getByText("SYSTEM READY")).toBeInTheDocument();
     expect(screen.getByText("GS-586 / CMD 001")).toBeInTheDocument();
     expect(screen.getByLabelText("Terminal command").closest("footer")).toHaveClass("console-foot");
     expect(screen.getByLabelText("Terminal command").closest("footer")).not.toHaveClass("console-foot--docked");
@@ -25,8 +26,54 @@ describe("terminal portfolio", () => {
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     const input = screen.getByLabelText("Terminal command");
     await user.type(input, "open calgary{Enter}");
+    const projectWindow = screen.getByRole("complementary", { name: /calgary 3d dashboard project window/i });
+    expect(projectWindow).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Calgary 3D Dashboard" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /source code/i })).toHaveAttribute("href", expect.stringContaining("Calgary_3D_Dashboard"));
+    expect(screen.getByRole("log")).not.toHaveTextContent("An interactive 3D city explorer");
+    await user.click(screen.getByRole("button", { name: /close project window/i }));
+    await waitFor(() => expect(projectWindow).not.toBeInTheDocument());
+    await user.click(screen.getByRole("button", { name: /reopen open calgary/i }));
+    expect(screen.getByRole("complementary", { name: /calgary 3d dashboard project window/i })).toBeInTheDocument();
+    expect(screen.getByText("GS-586 / CMD 002")).toBeInTheDocument();
+  });
+
+  it("opens résumé-based experience in a separate closable window", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    await user.click(screen.getByRole("button", { name: "experience" }));
+    const experienceWindow = screen.getByRole("complementary", { name: /experience window/i });
+    expect(experienceWindow).toHaveTextContent("Shipped 12 Java/Spring Boot hotfixes supporting Chase Bank's production onboarding");
+    expect(screen.getByRole("log")).not.toHaveTextContent("Shipped 12 Java/Spring Boot hotfixes");
+    await user.click(screen.getByRole("button", { name: /close experience window/i }));
+    await waitFor(() => expect(experienceWindow).not.toBeInTheDocument());
+    await user.click(screen.getByRole("button", { name: /reopen experience/i }));
+    expect(screen.getByRole("complementary", { name: /experience window/i })).toBeInTheDocument();
+    expect(screen.getByText("GS-586 / CMD 002")).toBeInTheDocument();
+  });
+
+  it("changes themes from the cover without creating terminal history", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const themeButton = screen.getByRole("button", { name: /current theme: ivory. change theme/i });
+    await user.click(themeButton);
+    expect(localStorage.getItem("gurnek-theme")).toBe("carbon");
+    expect(document.querySelector(".theme-carbon")).toBeInTheDocument();
+    await user.keyboard("{Enter}");
+    expect(localStorage.getItem("gurnek-theme")).toBe("carbon");
+    expect(document.querySelector(".theme-carbon")).toBeInTheDocument();
+    expect(screen.getByText("GS-586 / CMD 001")).toBeInTheDocument();
+  });
+
+  it("places the experience role before the company", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    await user.click(screen.getByRole("button", { name: "experience" }));
+    const role = screen.getByRole("heading", { name: "Software Developer Intern" });
+    const company = screen.getAllByText("Interac · Toronto, ON", { selector: ".work-company-line" })[0];
+    expect(role.compareDocumentPosition(company) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("supports Tab completion and Ctrl+L clearing", async () => {
@@ -34,13 +81,34 @@ describe("terminal portfolio", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     const input = screen.getByLabelText("Terminal command");
-    await user.type(input, "exp");
+    await user.type(input, "abo");
     fireEvent.keyDown(input, { key: "Tab" });
-    expect(input).toHaveValue("experience");
+    expect(input).toHaveValue("about");
     await user.type(input, "{Enter}");
-    expect(screen.getByText(/WORK RECORDS/)).toBeInTheDocument();
+    expect(screen.getByText(/PROFILE/)).toBeInTheDocument();
     fireEvent.keyDown(input, { key: "l", ctrlKey: true });
-    expect(screen.queryByText(/WORK RECORDS/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/PROFILE/)).not.toBeInTheDocument();
+  });
+
+  it("ignores consecutive duplicate commands and clears the entry", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    const input = screen.getByLabelText("Terminal command");
+    await user.type(input, "about{Enter}");
+    expect(screen.getAllByText("PROFILE")).toHaveLength(1);
+    await user.type(input, "ABOUT{Enter}");
+    expect(input).toHaveValue("");
+    expect(screen.getAllByText("PROFILE")).toHaveLength(1);
+    expect(screen.getByText("GS-586 / CMD 002")).toBeInTheDocument();
+  });
+
+  it("closes the console from the visible exit control", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    await user.click(screen.getByRole("button", { name: /exit to close/i }));
+    expect(screen.getByRole("button", { name: /enter console/i })).toBeInTheDocument();
   });
 
   it("renders résumé actions and clickable contact routes", async () => {

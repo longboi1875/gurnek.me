@@ -14,8 +14,10 @@ export type Project = {
 export type ExperienceRole = {
   company: string;
   title: string;
+  previousTitle?: string;
   location: string;
   period: string;
+  previousPeriod?: string;
   stack: string[];
   metrics: { value: string; label: string }[];
   highlights: string[];
@@ -67,10 +69,10 @@ export const portfolio: PortfolioData = {
         { value: "−32%", label: "contract code" },
       ],
       highlights: [
-        "Shipped Java/Spring Boot hotfixes supporting Chase Bank's production onboarding to Interac Direct.",
-        "Built a shared idempotency model across payments, reversals, disputes, and chargebacks.",
-        "Migrated payment microservices to AWS while preserving existing integrations.",
-        "Refactored 6 OpenAPI specifications across the payments contract surface.",
+        "Shipped 12 Java/Spring Boot hotfixes supporting Chase Bank's production onboarding to Interac Direct, resolving integration issues and keeping the merchant rollout on schedule.",
+        "Built a shared idempotency model across payments, reversals, disputes, and chargebacks, using MySQL-backed request tracking to prevent transactions from being processed twice during retries.",
+        "Migrated 3 payment microservices from Interac's legacy data centres to AWS, updating secrets, cryptographic keys, and environment configuration while keeping existing integrations running unchanged.",
+        "Refactored 6 OpenAPI specifications spanning 24 endpoints, consolidating 54 duplicated API components and reducing contract code 32% across Interac Direct services.",
       ],
     },
     {
@@ -85,16 +87,19 @@ export const portfolio: PortfolioData = {
         { value: "2×", label: "enrollment after redesign" },
       ],
       highlights: [
-        "Translated partner requirements into Jira stories for digital credential products serving TD Bank and the Government of Alberta.",
-        "Mapped the digital credential market across Canada and international jurisdictions.",
-        "Found a cross-platform signup bottleneck and drove the redesign that doubled enrollment.",
+        "Translated partner requirements into 50+ Jira stories and acceptance criteria, enabling an 8-engineer backend and mobile team to deliver digital credential products for TD Bank and the Government of Alberta.",
+        "Mapped the digital credential market across Canada and internationally, identifying priority use cases, regulators, standards bodies, and industry stakeholders to focus Interac's product and government-engagement strategy.",
+        "Built a 47-stage Power Query funnel for an Interac-FCT digital verification pilot for home purchases; identified a mobile-to-web-to-mobile signup bottleneck and drove a redesign that doubled enrollment volume.",
+        "Conducted UserTesting interviews with Interac's UX Research team, translating feedback on small-business identity verification into product opportunities in age-restricted commerce and vehicle sales.",
       ],
     },
     {
       company: "MASIV",
       title: "Software Engineer",
+      previousTitle: "Software Engineering Intern",
       location: "Calgary, AB",
-      period: "May 2025 - Present",
+      period: "Aug 2025 - Present",
+      previousPeriod: "May 2025 - Aug 2025",
       stack: ["React", "React Native", "Node.js", "OpenAI", "Pinecone", "ArcGIS"],
       metrics: [
         { value: "8 wk", label: "Blitz built + launched" },
@@ -103,9 +108,9 @@ export const portfolio: PortfolioData = {
         { value: "−67%", label: "memory use" },
       ],
       highlights: [
-        "Built and launched Blitz, an industrial supply delivery platform, with React, React Native, and Node.js.",
-        "Built a RAG pipeline with OpenAI embeddings, Pinecone, and GPT for developer onboarding.",
-        "Rebuilt an ArcGIS ingestion pipeline spanning 50+ municipal datasets.",
+        "Built and launched Blitz, an industrial supply delivery platform, in 8 weeks using React, React Native, and Node.js.",
+        "Built a RAG pipeline using OpenAI Embeddings, Pinecone, and GPT that let developers query internal documentation in natural language, cutting onboarding time by 50%.",
+        "Rebuilt the ArcGIS data-loading pipeline for Superstudio, a browser-based architecture and housing-development platform, reducing load time across 50+ geospatial datasets from 30 to 6 seconds and cutting memory usage by 67%.",
       ],
     },
   ],

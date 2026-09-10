@@ -9,6 +9,9 @@ describe("terminal command parser", () => {
   });
 
   it("opens projects through stable aliases", () => {
+    expect(parseCommand("open skylink")).toEqual({ kind: "project", argument: "skylink" });
+    expect(parseCommand("open drone")).toEqual({ kind: "project", argument: "skylink" });
+    expect(parseCommand("open ros 2")).toEqual({ kind: "project", argument: "rover" });
     expect(parseCommand("open dashboard")).toEqual({ kind: "project", argument: "calgary" });
     expect(parseCommand("open wallet")).toEqual({ kind: "project", argument: "wallet" });
   });
@@ -25,6 +28,7 @@ describe("terminal command parser", () => {
 
   it("autocompletes unambiguous commands", () => {
     expect(autocompleteCommand("exp")).toBe("experience");
+    expect(autocompleteCommand("open sky")).toBe("open skylink");
     expect(autocompleteCommand("open wildc")).toBe("open wildcan");
   });
 });

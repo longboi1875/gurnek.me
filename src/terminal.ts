@@ -54,6 +54,12 @@ const aliases = new Map(
 );
 
 const projectAliases = new Map<string, string>([
+  ["skylink", "skylink"],
+  ["drone", "skylink"],
+  ["ground-control", "skylink"],
+  ["rover", "rover"],
+  ["ros2", "rover"],
+  ["ros 2", "rover"],
   ["calgary", "calgary"],
   ["dashboard", "calgary"],
   ["wildcan", "wildcan"],
@@ -77,7 +83,7 @@ export function parseCommand(rawInput: string): CommandResult {
   if (command === "open") {
     const slug = projectAliases.get(rest.join(" "));
     if (!slug) {
-      return { kind: "error", message: "USAGE: OPEN <CALGARY | WILDCAN | DUNGEON | WALLET>" };
+      return { kind: "error", message: "USAGE: OPEN <SKYLINK | ROVER | CALGARY | WILDCAN | DUNGEON | WALLET>" };
     }
     return { kind: "project", argument: slug };
   }

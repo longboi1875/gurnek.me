@@ -16,7 +16,7 @@ const pad2 = (value: number) => String(value).padStart(2, "0");
 
 function loadTheme(): ThemeName {
   const stored = localStorage.getItem("gurnek-theme") as ThemeName | null;
-  return stored && themeOrder.includes(stored) ? stored : "ivory";
+  return stored && themeOrder.includes(stored) ? stored : "carbon";
 }
 
 function prefersReducedMotion(): boolean {
@@ -305,7 +305,11 @@ export default function App() {
       observer?.disconnect();
     };
   }, [activePanel, entered]);
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const themeColor = theme === "ivory" ? "#f1ede3" : theme === "blueprint" ? "#0f2d5f" : "#101113";
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", themeColor);
+  }, [theme]);
 
   const closePanel = useCallback(() => {
     if (!activePanel || panelClosing) return;

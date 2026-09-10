@@ -58,13 +58,13 @@ describe("terminal portfolio", () => {
   it("changes themes from the cover without creating terminal history", async () => {
     const user = userEvent.setup();
     render(<App />);
-    const themeButton = screen.getByRole("button", { name: /current theme: ivory. change theme/i });
+    const themeButton = screen.getByRole("button", { name: /current theme: carbon. change theme/i });
     await user.click(themeButton);
-    expect(localStorage.getItem("gurnek-theme")).toBe("carbon");
-    expect(document.querySelector(".theme-carbon")).toBeInTheDocument();
+    expect(localStorage.getItem("gurnek-theme")).toBe("blueprint");
+    expect(document.querySelector(".theme-blueprint")).toBeInTheDocument();
     await user.keyboard("{Enter}");
-    expect(localStorage.getItem("gurnek-theme")).toBe("carbon");
-    expect(document.querySelector(".theme-carbon")).toBeInTheDocument();
+    expect(localStorage.getItem("gurnek-theme")).toBe("blueprint");
+    expect(document.querySelector(".theme-blueprint")).toBeInTheDocument();
     expect(screen.getByText("GS-586 / CMD 001")).toBeInTheDocument();
   });
 
@@ -73,9 +73,24 @@ describe("terminal portfolio", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     await user.click(screen.getByRole("button", { name: "experience" }));
-    const role = screen.getByRole("heading", { name: "Software Developer Intern" });
-    const company = screen.getAllByText("Interac · Toronto, ON", { selector: ".work-company-line" })[0];
+    const role = screen.getByRole("heading", { name: "Software Engineer" });
+    const company = screen.getByText("MASIV · Calgary, AB", { selector: ".work-company-line" });
     expect(role.compareDocumentPosition(company) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("opens the new robotics projects from the project register", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    await user.click(screen.getByRole("button", { name: "projects" }));
+    await user.click(screen.getByRole("button", { name: /SkyLink/i }));
+    expect(screen.getByRole("complementary", { name: /SkyLink project window/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /source code/i })).toHaveAttribute("href", "https://github.com/longboi1875/Drone-Ground-Control-System-");
+    await user.click(screen.getByRole("button", { name: /close project window/i }));
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: /SkyLink project window/i })).not.toBeInTheDocument());
+    const input = screen.getByLabelText("Terminal command");
+    await user.type(input, "open rover{Enter}");
+    expect(screen.getByRole("complementary", { name: /ROS 2 Autonomous Rover project window/i })).toBeInTheDocument();
   });
 
   it("supports Tab completion and Ctrl+L clearing", async () => {

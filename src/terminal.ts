@@ -54,20 +54,25 @@ const aliases = new Map(
 );
 
 const projectAliases = new Map<string, string>([
-  ["skylink", "skylink"],
+  ...portfolio.projects.map((project) => [project.slug, project.slug] as [string, string]),
   ["drone", "skylink"],
   ["ground-control", "skylink"],
-  ["rover", "rover"],
   ["ros2", "rover"],
   ["ros 2", "rover"],
-  ["calgary", "calgary"],
   ["dashboard", "calgary"],
-  ["wildcan", "wildcan"],
   ["wildfire", "wildcan"],
-  ["dungeon", "dungeon"],
   ["dungeonscholar", "dungeon"],
-  ["wallet", "wallet"],
   ["wallet-service", "wallet"],
+  ["home", "home-ai"],
+  ["h-o-m-e", "home-ai"],
+  ["sumer", "sumer-singh"],
+  ["mercedes", "mercedes-singh"],
+  ["heimdall", "heimdall-athena"],
+  ["athena", "heimdall-athena"],
+  ["climate-prediction", "climate"],
+  ["sentiment-analysis", "sentiment"],
+  ["plagiarism-detector", "plagiarism"],
+  ["deadwave-defense", "deadwave"],
 ]);
 
 export function parseCommand(rawInput: string): CommandResult {
@@ -83,7 +88,7 @@ export function parseCommand(rawInput: string): CommandResult {
   if (command === "open") {
     const slug = projectAliases.get(rest.join(" "));
     if (!slug) {
-      return { kind: "error", message: "USAGE: OPEN <SKYLINK | ROVER | CALGARY | WILDCAN | DUNGEON | WALLET>" };
+      return { kind: "error", message: "USAGE: OPEN <PROJECT>. RUN `PROJECTS` TO VIEW THE REGISTER." };
     }
     return { kind: "project", argument: slug };
   }

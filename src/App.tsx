@@ -13,6 +13,7 @@ const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "Ar
 
 const pad3 = (value: number) => String(value).padStart(3, "0");
 const pad2 = (value: number) => String(value).padStart(2, "0");
+const projectStatus = (project: (typeof portfolio.projects)[number]) => project.live ? "LIVE" : project.repository ? "SOURCE" : "INTERNAL";
 
 function loadTheme(): ThemeName {
   const stored = localStorage.getItem("gurnek-theme") as ThemeName | null;
@@ -85,19 +86,19 @@ function ProjectPane({ slug, closing, onClose }: { slug: string; closing: boolea
       <button type="button" onClick={onClose} aria-label="Close project window">× CLOSE</button>
     </header>
     <div className="project-pane-scroll">
-      <p className="project-pane-code">GS-586.P{pad2(index + 1)} / {project.date}</p>
+      <p className="project-pane-code">GS-586.P{pad2(index + 1)}{project.date ? ` / ${project.date}` : ""}</p>
       <h2>{project.name}</h2>
       {project.recognition && <p className="recognition">★ {project.recognition.toUpperCase()}</p>}
       <p className="project-pane-summary">{project.summary}</p>
       <dl className="spec-grid">
         <SpecRow label="STACK">{project.stack.join(" / ")}</SpecRow>
-        <SpecRow label="STATUS">{project.live ? "LIVE" : "SOURCE"}</SpecRow>
-        <SpecRow label="YEAR">{project.date}</SpecRow>
+        <SpecRow label="STATUS">{projectStatus(project)}</SpecRow>
+        {project.date && <SpecRow label="DATE">{project.date}</SpecRow>}
       </dl>
       <p className="record-copy">{project.detail}</p>
       <p className="mono-label project-pane-label">SELECTED FUNCTIONS</p>
       <ul className="record-list">{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-      <div className="link-row"><LinkRow href={project.repository}>source code</LinkRow>{project.live && <LinkRow href={project.live}>live project</LinkRow>}</div>
+      {(project.repository || project.live) && <div className="link-row">{project.repository && <LinkRow href={project.repository}>source code</LinkRow>}{project.live && <LinkRow href={project.live}>live project</LinkRow>}</div>}
     </div>
   </aside>;
 }
@@ -157,7 +158,7 @@ function ResultView({ result, history, onCommand }: { result: CommandResult; his
             <small>{project.summary}</small>
           </span>
           <span className="register-side">
-            <span className="register-status"><i className="mono-label">STATUS</i>{project.live ? "LIVE" : "SOURCE"}</span>
+            <span className="register-status"><i className="mono-label">STATUS</i>{projectStatus(project)}</span>
             <span className="register-open">OPEN RECORD ↗</span>
           </span>
         </button>)}</div>

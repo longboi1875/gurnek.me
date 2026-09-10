@@ -93,6 +93,22 @@ describe("terminal portfolio", () => {
     expect(screen.getByRole("complementary", { name: /ROS 2 Autonomous Rover project window/i })).toBeInTheDocument();
   });
 
+  it("supports live-only and internal portfolio records", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /enter console/i }));
+    await user.click(screen.getByRole("button", { name: "projects" }));
+    await user.click(screen.getByRole("button", { name: /Sumer Singh Studio/i }));
+    const liveWindow = screen.getByRole("complementary", { name: /Sumer Singh Studio project window/i });
+    expect(liveWindow).toHaveTextContent("LIVE");
+    expect(screen.getByRole("link", { name: /live project/i })).toHaveAttribute("href", "https://www.sumersingh.com");
+    expect(screen.queryByRole("link", { name: /source code/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /close project window/i }));
+    await waitFor(() => expect(liveWindow).not.toBeInTheDocument());
+    await user.type(screen.getByLabelText("Terminal command"), "open heimdall-athena{Enter}");
+    expect(screen.getByRole("complementary", { name: /HEIMDALL & ATHENA project window/i })).toHaveTextContent("INTERNAL");
+  });
+
   it("supports Tab completion and Ctrl+L clearing", async () => {
     const user = userEvent.setup();
     render(<App />);

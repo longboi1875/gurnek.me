@@ -1,12 +1,12 @@
 export type Project = {
   slug: string;
   name: string;
-  date: string;
+  date?: string;
   summary: string;
   detail: string;
   highlights: string[];
   stack: string[];
-  repository: string;
+  repository?: string;
   live?: string;
   recognition?: string;
 };
@@ -65,13 +65,13 @@ export const portfolio: PortfolioData = {
       previousPeriod: "May 2025 - Aug 2025",
       stack: ["React", "React Native", "Node.js", "OpenAI", "Pinecone", "ArcGIS"],
       metrics: [
-        { value: "8 wk", label: "Blitz built + launched" },
+        { value: "8 wk", label: "initial product shipped" },
         { value: "−50%", label: "developer onboarding time" },
         { value: "30→6 s", label: "dataset load time" },
         { value: "−46%", label: "memory use" },
       ],
       highlights: [
-        "Built and launched Blitz, an industrial supply delivery platform, in 8 weeks using React, React Native, and Node.js.",
+        "Built and launched the original Blitz delivery platform in 8 weeks with React, React Native, and Node.js, then helped carry the product into its current procurement-platform pivot.",
         "Built a RAG pipeline using OpenAI Embeddings, Pinecone, and GPT that let developers query internal documentation in natural language, cutting onboarding time by 50%.",
         "Rebuilt the ArcGIS data-loading pipeline for Superstudio, a browser-based architecture and housing-development platform, reducing load time across 50+ geospatial datasets from 30 to 6 seconds and cutting memory usage by 46%.",
       ],
@@ -139,6 +139,123 @@ export const portfolio: PortfolioData = {
       ],
       stack: ["C++", "Python", "ROS 2", "Gazebo", "Nav2", "SLAM Toolbox"],
       repository: "https://github.com/longboi1875/ROS2-Autonomous-Rover",
+    },
+    {
+      slug: "sumer-singh",
+      name: "Sumer Singh Studio",
+      summary: "An interactive digital portfolio for a post-digital design studio.",
+      detail:
+        "Translated the studio's architectural philosophy into an interactive front end with draggable, resizable liquid-glass windows and a dynamic Three.js fluid simulation that follows the cursor.",
+      highlights: [
+        "Engineered the front end as an interactive art piece rather than a conventional static portfolio.",
+        "Built a fluid, exploratory window system inspired by the studio's futuristic architectural work.",
+      ],
+      stack: ["Three.js", "JavaScript", "Interactive UI", "Fluid Simulation"],
+      live: "https://www.sumersingh.com",
+    },
+    {
+      slug: "home-ai",
+      name: "H-O-M-E.ai",
+      summary: "A research-backed platform for urban analysis and generative housing design.",
+      detail:
+        "Engineered core visualization features that connect geospatial data and 3D modeling, allowing users to design and place prefabricated housing structures on real land plots.",
+      highlights: [
+        "Integrated ArcGIS data with interactive Three.js visualization.",
+        "Connected abstract urban-planning data to human-scale housing design decisions.",
+      ],
+      stack: ["ArcGIS API", "Three.js", "Geospatial Data", "3D Visualization"],
+      live: "https://www.h-o-m-e.ai",
+    },
+    {
+      slug: "mtharu",
+      name: "Mtharu",
+      summary: "A bespoke e-commerce platform for a research-led luxury furniture brand.",
+      detail:
+        "Engineered the storefront from the ground up to move beyond a templated Shopify experience, pairing a high-end front-end redesign with a custom inventory dashboard and Stripe payment backend.",
+      highlights: [
+        "Built a custom administration experience for inventory management.",
+        "Integrated Stripe payments while preserving full ownership of the brand's digital presence.",
+      ],
+      stack: ["E-commerce", "Stripe", "Admin Dashboard", "Frontend Engineering"],
+      live: "https://www.mtharu.com",
+    },
+    {
+      slug: "mercedes-singh",
+      name: "Mercedes and Singh",
+      summary: "A central digital hub for a multidisciplinary design and fabrication company.",
+      detail:
+        "Replaced a restrictive Weebly site with a unified platform that acts as a professional, extensible anchor for the company's design, fabrication, and innovation ventures.",
+      highlights: [
+        "Designed and developed a cohesive digital identity across multiple business ventures.",
+        "Created a flexible foundation that can grow with the company.",
+      ],
+      stack: ["Frontend Engineering", "Web Design", "Platform Migration"],
+      live: "https://www.mercedesandsingh.com",
+    },
+    {
+      slug: "heimdall-athena",
+      name: "HEIMDALL & ATHENA",
+      summary: "Two internal AI assistants for developer knowledge and business intelligence.",
+      detail:
+        "Independently built HEIMDALL as a conversational onboarding knowledge base and ATHENA as an agentic assistant that analyzes business plans and identifies sales leads.",
+      highlights: [
+        "Created self-directed tools in response to concrete onboarding and sales-workflow inefficiencies.",
+        "Applied retrieval-augmented generation and agentic workflows to internal business problems.",
+      ],
+      stack: ["LangChain", "OpenAI API", "Pinecone", "RAG", "AI Agents"],
+      recognition: "Internal systems",
+    },
+    {
+      slug: "climate",
+      name: "Climate Prediction at YVR",
+      summary: "An end-to-end cloud machine-learning pipeline for Vancouver temperature forecasting.",
+      detail:
+        "Cleaned and normalized Canadian climate-history data, isolated the Vancouver time series, trained and tuned a DeepAR forecasting model, and deployed it as an AWS SageMaker endpoint.",
+      highlights: [
+        "Built the full pipeline from raw preprocessing and feature selection through model deployment.",
+        "Processed endpoint output and validated that the model's MSE outperformed a moving-average baseline.",
+      ],
+      stack: ["Python", "Pandas", "TensorFlow", "DeepAR", "AWS SageMaker"],
+      repository: "https://github.com/longboi1875/Capstone-project",
+    },
+    {
+      slug: "sentiment",
+      name: "Sentiment Analysis",
+      summary: "A deployed LSTM application for real-time IMDb review classification.",
+      detail:
+        "Processed raw IMDb reviews into fixed-length sequences, trained a PyTorch LSTM classifier in SageMaker, and connected the deployed endpoint to a browser interface through Lambda and API Gateway.",
+      highlights: [
+        "Implemented HTML removal, tokenization, stemming, vocabulary generation, and sequence encoding.",
+        "Wrote custom inference code for real-time sentiment predictions from a simple web application.",
+      ],
+      stack: ["Python", "PyTorch", "LSTM", "AWS SageMaker", "Lambda", "API Gateway"],
+      repository: "https://github.com/longboi1875/Deploying-a-sentiment-analysis-model",
+    },
+    {
+      slug: "plagiarism",
+      name: "Plagiarism Detector",
+      summary: "A document-similarity system for detecting potential plagiarism.",
+      detail:
+        "Explored algorithmic text-comparison and similarity-scoring techniques to identify overlap between documents and apply software techniques to an academic-integrity problem.",
+      highlights: [
+        "Transforms document comparison into measurable similarity features.",
+        "Applies algorithmic and language-processing techniques to unstructured text.",
+      ],
+      stack: ["Python", "NLP", "Document Similarity", "Feature Engineering"],
+      repository: "https://github.com/longboi1875/Plagiarism-Detection-Project",
+    },
+    {
+      slug: "deadwave",
+      name: "Deadwave Defense",
+      summary: "A Java tower-defense game engineered around disciplined object-oriented design.",
+      detail:
+        "Built as an academic software-engineering project with an emphasis on clean architecture, documentation, rigorous automated testing, and maintainable game systems.",
+      highlights: [
+        "Applied object-oriented design principles throughout the gameplay architecture.",
+        "Achieved more than 90% JUnit test coverage.",
+      ],
+      stack: ["Java", "JUnit", "Object-Oriented Design", "Game Systems"],
+      repository: "https://github.com/longboi1875/DeadwaveDefense",
     },
     {
       slug: "calgary",

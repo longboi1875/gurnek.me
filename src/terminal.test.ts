@@ -12,6 +12,10 @@ describe("terminal command parser", () => {
     expect(parseCommand("open skylink")).toEqual({ kind: "project", argument: "skylink" });
     expect(parseCommand("open drone")).toEqual({ kind: "project", argument: "skylink" });
     expect(parseCommand("open ros 2")).toEqual({ kind: "project", argument: "rover" });
+    expect(parseCommand("open sumer-singh")).toEqual({ kind: "project", argument: "sumer-singh" });
+    expect(parseCommand("open home")).toEqual({ kind: "project", argument: "home-ai" });
+    expect(parseCommand("open climate-prediction")).toEqual({ kind: "project", argument: "climate" });
+    expect(parseCommand("open deadwave")).toEqual({ kind: "project", argument: "deadwave" });
     expect(parseCommand("open dashboard")).toEqual({ kind: "project", argument: "calgary" });
     expect(parseCommand("open wallet")).toEqual({ kind: "project", argument: "wallet" });
   });

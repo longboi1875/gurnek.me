@@ -175,7 +175,7 @@ function ResultView({ result, history, onCommand }: { result: CommandResult; his
         <p className="record-copy">Work history, projects, education, and contact, all on one page.</p>
         <dl className="spec-grid">
           <SpecRow label="FORMAT">PDF / 1 PAGE</SpecRow>
-          <SpecRow label="REVISION">2026.10</SpecRow>
+          <SpecRow label="REVISION">2026.11</SpecRow>
           <SpecRow label="STATUS">CURRENT</SpecRow>
         </dl>
         <div className="link-row"><LinkRow href={portfolio.resume}>open document</LinkRow><LinkRow href={portfolio.resume} download="Gurnek-Sandhu-Resume.pdf">download pdf</LinkRow></div>

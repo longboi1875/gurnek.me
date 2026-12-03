@@ -46,8 +46,9 @@ describe("terminal portfolio", () => {
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     await user.click(screen.getByRole("button", { name: "experience" }));
     const experienceWindow = screen.getByRole("complementary", { name: /experience window/i });
-    expect(experienceWindow).toHaveTextContent("Shipped 12 Java/Spring Boot hotfixes supporting Chase Bank's production onboarding");
-    expect(screen.getByRole("log")).not.toHaveTextContent("Shipped 12 Java/Spring Boot hotfixes");
+    expect(experienceWindow).toHaveTextContent("load-tested at 250 TPS");
+    expect(experienceWindow).toHaveTextContent("increasing credentials created by 98%");
+    expect(screen.getByRole("log")).not.toHaveTextContent("load-tested at 250 TPS");
     await user.click(screen.getByRole("button", { name: /close experience window/i }));
     await waitFor(() => expect(experienceWindow).not.toBeInTheDocument());
     await user.click(screen.getByRole("button", { name: /reopen experience/i }));
@@ -73,8 +74,8 @@ describe("terminal portfolio", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     await user.click(screen.getByRole("button", { name: "experience" }));
-    const role = screen.getByRole("heading", { name: "Software Engineer" });
-    const company = screen.getByText("MASIV · Calgary, AB", { selector: ".work-company-line" });
+    const role = screen.getByRole("heading", { name: "Software Engineer (Part-Time)" });
+    const company = screen.getByText("MASIV · Calgary, AB (Remote)", { selector: ".work-company-line" });
     expect(role.compareDocumentPosition(company) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

@@ -9,7 +9,7 @@ describe("terminal portfolio", () => {
   it("offers a clear entry point and opens the terminal", async () => {
     const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole("link", { name: /résumé pdf/i })).toHaveAttribute("href", "/gurnek-sandhu-swe-resume-2026-11.pdf");
+    expect(screen.getByRole("link", { name: /résumé pdf/i })).toHaveAttribute("href", "/gurnek-sandhu-swe-resume-2026-12.pdf");
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     expect(screen.getByRole("log")).toBeInTheDocument();
     expect(screen.getByText("Product focus.")).toBeInTheDocument();
@@ -149,7 +149,7 @@ describe("terminal portfolio", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: /enter console/i }));
     await user.click(screen.getByRole("button", { name: "resume" }));
-    expect(screen.getByRole("link", { name: /open document/i })).toHaveAttribute("href", "/gurnek-sandhu-swe-resume-2026-11.pdf");
+    expect(screen.getByRole("link", { name: /open document/i })).toHaveAttribute("href", "/gurnek-sandhu-swe-resume-2026-12.pdf");
     await user.click(screen.getByRole("button", { name: "contact" }));
     expect(screen.getByRole("link", { name: /gurneksandhu586@gmail.com/i })).toHaveAttribute("href", "mailto:gurneksandhu586@gmail.com");
   });

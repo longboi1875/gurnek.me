@@ -54,7 +54,7 @@ export const portfolio: PortfolioData = {
   email: "gurneksandhu586@gmail.com",
   github: "https://github.com/longboi1875",
   linkedin: "https://www.linkedin.com/in/gurnek-sandhu/",
-  resume: "/gurnek-sandhu-swe-resume-2026-11.pdf",
+  resume: "/gurnek-sandhu-swe-resume-2026-12.pdf",
   experience: [
     {
       company: "MASIV",
